@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b2d">
+<title>С наступающим 2027 годом!</title>
+<style>
+:root{--gold:#ffd66b;--ice:#bcecff;--night:#071b2d;--panel:rgba(8,31,51,.78)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(ellipse at 50% 0%,#17466a 0,#0b2943 42%,#061522 100%);min-height:100vh;overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
+header{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 20px 70px;position:relative;isolation:isolate}
+.glow{position:absolute;width:min(75vw,620px);height:min(75vw,620px);border-radius:50%;background:#5acbff20;filter:blur(55px);z-index:-1}
+.eyebrow{color:var(--ice);letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;font-weight:700}
+h1{font-size:clamp(2.6rem,8vw,6.5rem);line-height:1.02;margin:18px 0;color:#fff;text-shadow:0 5px 35px #7bd8ff70}
+h1 span{display:block;color:var(--gold)}
+.subtitle{max-width:650px;color:#d5eafa;font-size:clamp(1rem,2.5vw,1.25rem);line-height:1.6}
+.hero-tree{font-size:clamp(5rem,16vw,10rem);filter:drop-shadow(0 12px 24px #0008);animation:sway 4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.countdown{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:28px 0}
+.timebox{background:#ffffff12;border:1px solid #bcecff55;border-radius:18px;padding:14px 17px;min-width:78px;backdrop-filter:blur(8px)}
+.timebox b{display:block;font-size:clamp(1.6rem,4vw,2.3rem);color:var(--gold);font-variant-numeric:tabular-nums}
+.timebox small{color:#c8e7f8}
+.btn{display:inline-block;border:0;border-radius:999px;padding:13px 22px;background:linear-gradient(135deg,#ffe69a,#ffbd4a);color:#173047;font-weight:800;text-decoration:none;cursor:pointer;box-shadow:0 8px 24px #ffca5b35;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+main{max-width:1100px;margin:auto;padding:0 18px 70px}
+.section-title{text-align:center;font-size:clamp(1.8rem,5vw,3rem);margin:15px 0 8px}
+.section-sub{text-align:center;color:#c7dfef;margin:0 0 28px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
+.card{background:var(--panel);border:1px solid #9edfff38;border-radius:24px;padding:22px;box-shadow:0 15px 45px #0003;backdrop-filter:blur(10px)}
+.card h3{margin:0 0 8px;font-size:1.35rem}
+.card p{color:#c9dfed;line-height:1.5}
+.game-icon{font-size:2.5rem}
+.score{color:var(--gold);font-weight:800}
+.play-area{margin-top:14px;min-height:115px;border-radius:16px;background:#061827;border:1px solid #a6e3ff35;padding:14px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px;text-align:center}
+.gift{font-size:2rem;border:0;background:#ffffff12;border-radius:12px;padding:8px 12px;cursor:pointer}
+.gift:hover{background:#ffffff28;transform:scale(1.08)}
+.answer{border:1px solid #a6e3ff66;background:#143752;color:#fff;border-radius:12px;padding:10px 13px;cursor:pointer}
+.answer:hover{background:#205477}
+.message{min-height:26px;color:var(--gold);font-weight:700;margin-top:10px}
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;width:100%;max-width:260px}
+.memory-tile{height:54px;border:1px solid #a6e3ff55;border-radius:10px;background:#16405c;color:white;font-size:1.5rem;cursor:pointer}
+.memory-tile.revealed{background:#fff;color:#123}
+footer{text-align:center;padding:35px 16px 45px;color:#b8d4e5}
+footer strong{color:var(--gold)}
+.decoration{position:absolute;font-size:2rem;opacity:.65;animation:float 5s ease-in-out infinite}
+.d1{left:8%;top:22%}.d2{right:10%;top:28%;animation-delay:1s}.d3{left:15%;bottom:12%;animation-delay:2s}.d4{right:14%;bottom:13%;animation-delay:3s}
+@keyframes float{50%{transform:translateY(-18px) rotate(10deg)}}
+@media(max-width:480px){.timebox{min-width:65px;padding:10px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<header>
+  <div class="glow"></div>
+  <div class="decoration d1">❄️</div><div class="decoration d2">⭐</div>
+  <div class="decoration d3">🎁</div><div class="decoration d4">❄️</div>
+  <div class="eyebrow">Зимняя сказка уже близко</div>
+  <div class="hero-tree" aria-hidden="true">🎄</div>
+  <h1>С наступающим <span>2027 годом!</span></h1>
+  <p class="subtitle">Пусть новый год принесёт радость, удачу, яркие впечатления и исполнение самых заветных желаний!</p>
+  <div class="countdown" aria-label="Обратный отсчёт до 2027 года">
+    <div class="timebox"><b id="days">--</b><small>дней</small></div>
+    <div class="timebox"><b id="hours">--</b><small>часов</small></div>
+    <div class="timebox"><b id="minutes">--</b><small>минут</small></div>
+    <div class="timebox"><b id="seconds">--</b><small>секунд</small></div>
+  </div>
+  <a class="btn" href="#games">Играть в новогодние игры ↓</a>
+</header>
+<main id="games">
+  <h2 class="section-title">🎮 Новогодние игры</h2>
+  <p class="section-sub">Немного праздничного веселья — попробуй все три!</p>
+  <div class="games">
+    <section class="card">
+      <div class="game-icon">🎁</div><h3>Поймай подарки</h3>
+      <p>Нажимай на подарки, пока не закончились 15 секунд. Сколько успеешь собрать?</p>
+      <div class="score">Счёт: <span id="giftScore">0</span> · Время: <span id="giftTime">15</span> сек.</div>
+      <div class="play-area" id="giftArea"><button class="btn" id="giftStart">Начать игру</button></div>
+      <div class="message" id="giftMessage" aria-live="polite"></div>
+    </section>
+    <section class="card">
+      <div class="game-icon">🧠</div><h3>Новогодняя память</h3>
+      <p>Открой карточки и найди все одинаковые пары.</p>
+      <div class="score">Найдено пар: <span id="pairs">0</span>/4</div>
+      <div class="play-area"><div class="memory-grid" id="memoryGrid"></div></div>
+      <div class="message" id="memoryMessage" aria-live="polite">Найди 4 пары!</div>
+      <button class="btn" id="memoryReset" style="margin-top:12px">Перемешать</button>
+    </section>
+    <section class="card">
+      <div class="game-icon">🎅</div><h3>Новогодняя викторина</h3>
+      <p>Проверь, насколько хорошо ты знаешь зимние праздники.</p>
+      <div class="score">Вопрос: <span id="quizNumber">1</span>/5</div>
+      <div class="play-area" id="quizArea" style="flex-direction:column">
+        <strong id="question">Какой месяц начинает новый год?</strong>
+        <div id="answers" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"></div>
+      </div>
+      <div class="message" id="quizMessage" aria-live="polite"></div>
+      <button class="btn" id="quizReset" style="margin-top:12px">Начать заново</button>
+    </section>
+  </div>
+</main>
+<footer>Сделано с ❄️ и праздничным настроением · <strong>С Новым 2027 годом!</strong></footer>
+<script>
+// Обратный отсчёт до местной полуночи 1 января 2027 года
+const target = new Date(2027,0,1,0,0,0).getTime();
+function updateCountdown(){
+ const diff=Math.max(0,target-Date.now());
+ const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
+ document.getElementById('days').textContent=d;
+ document.getElementById('hours').textContent=String(h).padStart(2,'0');
+ document.getElementById('minutes').textContent=String(m).padStart(2,'0');
+ document.getElementById('seconds').textContent=String(s).padStart(2,'0');
+ if(diff===0) document.querySelector('.subtitle').textContent='Ура! С Новым 2027 годом! Пусть он будет счастливым!';
+}
+updateCountdown();setInterval(updateCountdown,1000);
+
+// Игра 1: поймай подарки
+let giftScore=0,giftTimer=null,giftActive=false,giftLeft=15;
+const giftArea=document.getElementById('giftArea');
+document.getElementById('giftStart').addEventListener('click',startGiftGame);
+function startGiftGame(){
+ clearInterval(giftTimer);giftScore=0;giftLeft=15;giftActive=true;
+ document.getElementById('giftScore').textContent=giftScore;
+ document.getElementById('giftTime').textContent=giftLeft;
+ document.getElementById('giftMessage').textContent='Лови подарки!';
+ spawnGifts();
+ giftTimer=setInterval(()=>{giftLeft--;document.getElementById('giftTime').textContent=giftLeft;if(giftLeft<=0){clearInterval(giftTimer);giftActive=false;giftArea.innerHTML='<button class="btn" id="giftAgain">Играть ещё</button>';document.getElementById('giftAgain').onclick=startGiftGame;document.getElementById('giftMessage').textContent=`Игра окончена! Ты собрал(а) ${giftScore} подарков 🎉`;}},1000);
+}
+function spawnGifts(){
+ if(!giftActive)return;
+ giftArea.innerHTML='';
+ for(let i=0;i<5;i++){const b=document.createElement('button');b.className='gift';b.textContent=['🎁','🎄','🔔','⭐','🧸'][Math.floor(Math.random()*5)];b.setAttribute('aria-label','Поймать подарок');b.onclick=()=>{if(!giftActive)return;giftScore++;document.getElementById('giftScore').textContent=giftScore;b.disabled=true;b.style.opacity='.35';if([...giftArea.children].every(x=>x.disabled))spawnGifts();};giftArea.appendChild(b);}
+}
+
+// Игра 2: память
+const symbols=['🎄','🎁','⛄','⭐'];
+let first=null,lock=false,matches=0;
+function setupMemory(){
+ const grid=document.getElementById('memoryGrid');grid.innerHTML='';first=null;lock=false;matches=0;
+ document.getElementById('pairs').textContent='0';document.getElementById('memoryMessage').textContent='Найди 4 пары!';
+ [...symbols,...symbols].sort(()=>Math.random()-.5).forEach((symbol)=>{
+  const tile=document.createElement('button');tile.className='memory-tile';tile.textContent='❔';tile.dataset.symbol=symbol;
+  tile.addEventListener('click',()=>{
+   if(lock||tile.classList.contains('revealed'))return;
+   tile.textContent=symbol;tile.classList.add('revealed');
+   if(!first){first=tile;return;}
+   if(first.dataset.symbol===tile.dataset.symbol){matches++;document.getElementById('pairs').textContent=matches;first=null;if(matches===4)document.getElementById('memoryMessage').textContent='Ура! Все пары найдены! 🏆';}
+   else{lock=true;const prev=first;first=null;setTimeout(()=>{prev.textContent='❔';tile.textContent='❔';prev.classList.remove('revealed');tile.classList.remove('revealed');lock=false;},750);}
+  });grid.appendChild(tile);
+ });
+}
+document.getElementById('memoryReset').addEventListener('click',setupMemory);setupMemory();
+
+// Игра 3: викторина
+const questions=[
+ {q:'Какой месяц начинает новый год?',a:['Декабрь','Январь','Февраль'],c:1},
+ {q:'Что обычно украшают к Новому году?',a:['Ёлку','Пальму','Кактус'],c:0},
+ {q:'Какой персонаж приносит подарки в русской новогодней традиции?',a:['Пират','Дед Мороз','Капитан'],c:1},
+ {q:'Что падает с зимнего неба?',a:['Листья','Песок','Снег'],c:2},
+ {q:'Как называют ночь с 31 декабря на 1 января?',a:['Новогодняя','Летняя','Весенняя'],c:0}
+];
+let qi=0,quizScore=0,answered=false;
+function renderQuiz(){
+ answered=false;document.getElementById('quizNumber').textContent=Math.min(qi+1,5);
+ const q=questions[qi];document.getElementById('question').textContent=q?q.q:`Ты ответил(а) правильно на ${quizScore} из 5 вопросов!`;
+ const answers=document.getElementById('answers');answers.innerHTML='';
+ if(!q){document.getElementById('quizMessage').textContent=quizScore>=4?'Отличный результат! 🎉':'Хорошая попытка! Попробуй ещё раз!';return;}
+ q.a.forEach((answer,index)=>{const b=document.createElement('button');b.className='answer';b.textContent=answer;b.onclick=()=>{if(answered)return;answered=true;if(index===q.c){quizScore++;document.getElementById('quizMessage').textContent='Правильно! Молодец! ⭐';}else{document.getElementById('quizMessage').textContent='Не совсем! Правильный ответ: '+q.a[q.c];}setTimeout(()=>{qi++;renderQuiz();},1100);};answers.appendChild(b);});
+}
+function resetQuiz(){qi=0;quizScore=0;document.getElementById('quizMessage').textContent='';renderQuiz();}
+document.getElementById('quizReset').addEventListener('click',resetQuiz);renderQuiz();
+
+// Падающий снег на canvas
+const canvas=document.getElementById('snow'),ctx=canvas.getContext('2d');let flakes=[];
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);flakes=Array.from({length:Math.min(110,Math.floor(innerWidth/8))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.5+1,v:Math.random()*1.1+.4,drift:Math.random()*.7-.35}));}
+function drawSnow(){ctx.clearRect(0,0,innerWidth,innerHeight);ctx.fillStyle='rgba(255,255,255,.8)';for(const f of flakes){ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.v;f.x+=f.drift;if(f.y>innerHeight+5){f.y=-5;f.x=Math.random()*innerWidth;}if(f.x>innerWidth+5)f.x=-5;if(f.x<-5)f.x=innerWidth+5;}requestAnimationFrame(drawSnow);}
+addEventListener('resize',resize);resize();drawSnow();
+</script>
+</body>
+</html>
