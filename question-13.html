@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#071b2d"><title>Вопрос 13 из 15 — Windy PC</title>
+<style>
+
+:root{--gold:#ffd66b;--ice:#bcecff;--night:#071b2d;--panel:rgba(8,31,51,.78)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(ellipse at 50% 0%,#17466a 0,#0b2943 42%,#061522 100%);min-height:100vh;overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
+header{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 20px 70px;position:relative;isolation:isolate}
+.glow{position:absolute;width:min(75vw,620px);height:min(75vw,620px);border-radius:50%;background:#5acbff20;filter:blur(55px);z-index:-1}
+.eyebrow{color:var(--ice);letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;font-weight:700}
+h1{font-size:clamp(2.6rem,8vw,6.5rem);line-height:1.02;margin:18px 0;color:#fff;text-shadow:0 5px 35px #7bd8ff70}
+h1 span{display:block;color:var(--gold)}
+.subtitle{max-width:650px;color:#d5eafa;font-size:clamp(1rem,2.5vw,1.25rem);line-height:1.6}
+.hero-tree{font-size:clamp(5rem,16vw,10rem);filter:drop-shadow(0 12px 24px #0008);animation:sway 4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.countdown{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:28px 0}
+.timebox{background:#ffffff12;border:1px solid #bcecff55;border-radius:18px;padding:14px 17px;min-width:78px;backdrop-filter:blur(8px)}
+.timebox b{display:block;font-size:clamp(1.6rem,4vw,2.3rem);color:var(--gold);font-variant-numeric:tabular-nums}
+.timebox small{color:#c8e7f8}
+.btn{display:inline-block;border:0;border-radius:999px;padding:13px 22px;background:linear-gradient(135deg,#ffe69a,#ffbd4a);color:#173047;font-weight:800;text-decoration:none;cursor:pointer;box-shadow:0 8px 24px #ffca5b35;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+main{max-width:1100px;margin:auto;padding:0 18px 70px}
+.section-title{text-align:center;font-size:clamp(1.8rem,5vw,3rem);margin:15px 0 8px}
+.section-sub{text-align:center;color:#c7dfef;margin:0 0 28px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
+.card{background:var(--panel);border:1px solid #9edfff38;border-radius:24px;padding:22px;box-shadow:0 15px 45px #0003;backdrop-filter:blur(10px)}
+.card h3{margin:0 0 8px;font-size:1.35rem}
+.card p{color:#c9dfed;line-height:1.5}
+.game-icon{font-size:2.5rem}
+.score{color:var(--gold);font-weight:800}
+.play-area{margin-top:14px;min-height:115px;border-radius:16px;background:#061827;border:1px solid #a6e3ff35;padding:14px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px;text-align:center}
+.gift{font-size:2rem;border:0;background:#ffffff12;border-radius:12px;padding:8px 12px;cursor:pointer}
+.gift:hover{background:#ffffff28;transform:scale(1.08)}
+.answer{border:1px solid #a6e3ff66;background:#143752;color:#fff;border-radius:12px;padding:10px 13px;cursor:pointer}
+.answer:hover{background:#205477}
+.message{min-height:26px;color:var(--gold);font-weight:700;margin-top:10px}
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;width:100%;max-width:260px}
+.memory-tile{height:54px;border:1px solid #a6e3ff55;border-radius:10px;background:#16405c;color:white;font-size:1.5rem;cursor:pointer}
+.memory-tile.revealed{background:#fff;color:#123}
+footer{text-align:center;padding:35px 16px 45px;color:#b8d4e5}
+footer strong{color:var(--gold)}
+.decoration{position:absolute;font-size:2rem;opacity:.65;animation:float 5s ease-in-out infinite}
+.d1{left:8%;top:22%}.d2{right:10%;top:28%;animation-delay:1s}.d3{left:15%;bottom:12%;animation-delay:2s}.d4{right:14%;bottom:13%;animation-delay:3s}
+@keyframes float{50%{transform:translateY(-18px) rotate(10deg)}}
+@media(max-width:480px){.timebox{min-width:65px;padding:10px}.card{padding:18px}}
+.survey-card{margin-top:24px}.survey-card .section-title{font-size:clamp(1.6rem,4vw,2.3rem)}.survey-form{max-width:780px;margin:0 auto}.survey-question{border:1px solid #9edfff38;border-radius:16px;padding:15px 16px;margin:14px 0;background:#06182770}.survey-question legend{font-weight:800;color:var(--gold);padding:0 6px}.survey-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin-top:8px}.survey-option{display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid #a6e3ff35;border-radius:11px;background:#ffffff0b;cursor:pointer}.survey-option:has(input:checked){border-color:var(--gold);background:#ffd66b18}.survey-option input,.survey-consent input{accent-color:#ffd66b;width:17px;height:17px;flex:0 0 auto}.survey-consent{display:flex;align-items:flex-start;gap:10px;color:#d5eafa;line-height:1.5;margin:20px 2px}.survey-submit{width:100%;font-size:1rem}.survey-note{font-size:.82rem;color:#b8d4e5;line-height:1.5;text-align:center}
+
+body{padding:24px 14px 60px}
+.survey-page{max-width:900px;margin:0 auto}
+.back-link{display:inline-block;margin:4px 0 22px;color:#bcecff;text-decoration:none;font-weight:700}
+.back-link:hover{color:#ffd66b}
+
+body{padding:22px 14px 60px}.question-page{max-width:780px;margin:0 auto}.back-link{display:inline-block;color:#bcecff;text-decoration:none;font-weight:700;margin:4px 0 24px}.progress{height:8px;background:#ffffff20;border-radius:20px;overflow:hidden;margin:14px 0 25px}.progress span{display:block;height:100%;width:86.66666666666667%;background:linear-gradient(90deg,#a78bfa,#67e8f9);border-radius:20px}.survey-question{margin:0 0 20px}.survey-options{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}.next-btn{background:linear-gradient(135deg,#a78bfa,#67e8f9);color:#10243a;box-shadow:0 8px 26px #8b5cf655}.nav-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.prev-btn{color:#d5eafa;text-decoration:none;padding:12px 8px}.survey-consent{margin:18px 2px}
+</style></head><body><main class="question-page">
+<a class="back-link" href="index.html">← Вернуться к играм</a>
+<h1 style="font-size:clamp(1.8rem,6vw,3rem);color:#fff">Твоё новогоднее предсказание ✨</h1>
+<p class="section-sub">Вопрос 13 из 15</p><div class="progress"><span></span></div>
+<fieldset class="survey-question"><legend>13. Какой жанр фильмов тебе нравится?</legend><div class="survey-options"><label class="survey-option"><input type="radio" name="Вопрос 13: Какой жанр фильмов тебе нравится?" value="Комедия" required><span>Комедия</span></label><label class="survey-option"><input type="radio" name="Вопрос 13: Какой жанр фильмов тебе нравится?" value="Фантастика" required><span>Фантастика</span></label><label class="survey-option"><input type="radio" name="Вопрос 13: Какой жанр фильмов тебе нравится?" value="Боевик" required><span>Боевик</span></label><label class="survey-option"><input type="radio" name="Вопрос 13: Какой жанр фильмов тебе нравится?" value="Приключения" required><span>Приключения</span></label><label class="survey-option"><input type="radio" name="Вопрос 13: Какой жанр фильмов тебе нравится?" value="Мультфильмы" required><span>Мультфильмы</span></label><label class="survey-option"><input type="radio" name="Вопрос 13: Какой жанр фильмов тебе нравится?" value="Детектив" required><span>Детектив</span></label></div></fieldset>
+<div class="nav-row"><a class="prev-btn" href="question-12.html">← Назад</a><button class="btn next-btn" id="nextBtn" type="button">Следующий вопрос →</button></div>
+
+</main><script>
+const radio=document.querySelector('input[type="radio"]');
+const group=document.querySelectorAll('input[type="radio"]');
+const saved=sessionStorage.getItem('windypc_answer_13');
+if(saved){group.forEach(r=>{if(r.value===saved)r.checked=true;});}
+group.forEach(r=>r.addEventListener('change',()=>sessionStorage.setItem('windypc_answer_13',r.value)));
+
+    document.getElementById('nextBtn').addEventListener('click',()=>{
+      if(!document.querySelector('input[type="radio"]:checked')){alert('Выбери один вариант ответа.');return;}
+      location.href='question-14.html';
+    });
+</script></body></html>
