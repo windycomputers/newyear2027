@@ -170,21 +170,24 @@ body{padding:8px 12px 12px!important;min-height:100svh}
 <h1>Новогодние вопросы ✨</h1>
 <div class="question-meta"><span>Вопрос 1 / 15</span><span id="answerStatus">Ответ не выбран</span></div>
 <div class="progress"><span></span></div>
-<div class="survey-question"><div class="question-cell">1. Что ты больше всего любишь из еды?</div><div class="survey-options"><label class="survey-option"><input type="radio" name="Вопрос 1: Что ты больше всего любишь из еды?" value="Пиццу" required><span>Пиццу</span></label><label class="survey-option"><input type="radio" name="Вопрос 1: Что ты больше всего любишь из еды?" value="Бургеры" required><span>Бургеры</span></label><label class="survey-option"><input type="radio" name="Вопрос 1: Что ты больше всего любишь из еды?" value="Суши" required><span>Суши</span></label><label class="survey-option"><input type="radio" name="Вопрос 1: Что ты больше всего любишь из еды?" value="Плов" required><span>Плов</span></label><label class="survey-option"><input type="radio" name="Вопрос 1: Что ты больше всего любишь из еды?" value="Шашлык" required><span>Шашлык</span></label><label class="survey-option"><input type="radio" name="Вопрос 1: Что ты больше всего любишь из еды?" value="Пасту" required><span>Пасту</span></label></div></div>
+<div class="survey-question"><label class="question-cell" for="userName">1. Напиши своё имя</label><input id="userName" type="text" maxlength="50" autocomplete="given-name" placeholder="Твоё имя" required style="display:block;width:100%;min-height:48px;padding:12px 15px;border:1px solid #9edfff55;border-radius:14px;background:#121a37;color:#fff;font:inherit;font-size:1rem;outline:none"></div>
 <div class="nav-row"><a class="prev-btn" href="index.html">← К играм</a><button class="btn next-btn" id="nextBtn" type="button">Следующий вопрос →</button></div>
 
 </main><script>
-const radio=document.querySelector('input[type="radio"]');
-const group=document.querySelectorAll('input[type="radio"]');
+const nameInput=document.getElementById('userName');
 const saved=sessionStorage.getItem('windypc_answer_1');
-if(saved){group.forEach(r=>{if(r.value===saved)r.checked=true;});}
-group.forEach(r=>r.addEventListener('change',()=>{sessionStorage.setItem('windypc_answer_1',r.value);document.getElementById('answerStatus').textContent='Ответ выбран ✓';}));
-if(saved){document.getElementById('answerStatus').textContent='Ответ выбран ✓';}
-
-    document.getElementById('nextBtn').addEventListener('click',()=>{
-      if(!document.querySelector('input[type="radio"]:checked')){alert('Выбери один вариант ответа.');return;}
-      location.href='question-2.html';
-    });
+if(saved){nameInput.value=saved;document.getElementById('answerStatus').textContent='Имя сохранено ✓';}
+nameInput.addEventListener('input',()=>{
+  const value=nameInput.value.trim();
+  sessionStorage.setItem('windypc_answer_1',value);
+  document.getElementById('answerStatus').textContent=value?'Имя сохранено ✓':'Имя не указано';
+});
+document.getElementById('nextBtn').addEventListener('click',()=>{
+  const value=nameInput.value.trim();
+  if(!value){alert('Напиши своё имя.');nameInput.focus();return;}
+  sessionStorage.setItem('windypc_answer_1',value);
+  location.href='question-2.html';
+});
 
 // Падающий снег на фоне
 (()=>{const canvas=document.getElementById('snow');if(!canvas)return;const ctx=canvas.getContext('2d');let w=0,h=0,flakes=[];function resize(){w=innerWidth;h=innerHeight;const dpr=Math.min(devicePixelRatio||1,2);canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);flakes=Array.from({length:Math.min(95,Math.floor(w/5))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.4+0.7,s:Math.random()*1.1+0.45,dx:Math.random()*0.7-0.35,a:Math.random()*0.45+0.35}));}function draw(){ctx.clearRect(0,0,w,h);for(const f of flakes){ctx.beginPath();ctx.fillStyle='rgba(235,246,255,'+f.a+')';ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.s;f.x+=f.dx;if(f.y>h+5){f.y=-5;f.x=Math.random()*w;}if(f.x>w+5)f.x=-5;if(f.x<-5)f.x=w+5;}requestAnimationFrame(draw);}addEventListener('resize',resize);resize();draw();})();
