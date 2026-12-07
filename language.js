@@ -78,7 +78,7 @@ const translations = {
 'Самолёт и новые страны':'Samolyotda sayohat va yangi mamlakatlar','Поездка на машине':'Mashinada sayohat','Походы':'Piyoda sayohatlar','Пляжный отдых':'Plyajda dam olish','Города и музеи':'Shaharlar va muzeylar','Пока не решил(а)':'Hali qaror qilmadim',
 'Новых достижений':'Yangi yutuqlar','Новых друзей':'Yangi do‘stlar','Успехов в учёбе':'O‘qishdagi muvaffaqiyatlar','Интересных покупок':'Qiziqarli xaridlar','Счастливых событий':'Quvonchli voqealar',
 '← Назад':'← Orqaga','← К играм':'← O‘yinlarga','Следующий вопрос →':'Keyingi savol →',
-'Напиши своё имя.':'Ismingizni yozing.','Выбери один вариант ответа.':'Bitta javob variantini tanlang.','Пожалуйста, ответь на все 15 вопросов.':'Iltimos, barcha 15 savolga javob bering.',
+'Напиши своё имя.':'Ismingizni yozing.','Твоё имя':'Ismingiz','Выбери один вариант ответа.':'Bitta javob variantini tanlang.','Пожалуйста, ответь на все 15 вопросов.':'Iltimos, barcha 15 savolga javob bering.','Лови подарки! Не попадайся на снежки!':'Sovg‘alarni tut! Qor to‘plariga tegib ketma!','Попробуй побить свой рекорд!':'Rekordingizni yangilashga harakat qiling!','Игра окончена!':'O‘yin tugadi!','Ты победил!':'Siz g‘alaba qozondingiz!','Отлично!':'Ajoyib!','В какой стране находится город Самарканд?':'Samarqand shahri qaysi mamlakatda joylashgan?',
 'Я согласен(на), что мои ответы будут отправлены владельцу сайта на электронную почту для подготовки новогоднего предсказания.':'Javoblarim yangi yil bashoratini tayyorlash uchun sayt egasining elektron pochtasiga yuborilishiga roziman.',
 'Отправить ответы 🎄':'Javoblarni yuborish 🎄',
 'Викторина началась! Вопросы будут становиться неожиданнее.':'Viktorina boshlandi! Savollar tobora qiziqarli bo‘ladi.',
