@@ -168,7 +168,17 @@ const translations = {
 ' очков':' ochko',
 'Ответ выбран ✓':'Javob tanlandi ✓',
 'Имя сохранено ✓':'Ism saqlandi ✓',
-'Имя не указано':'Ism kiritilmagan'
+'Имя не указано':'Ism kiritilmagan',
+'Поймай подарки':'Sovg‘alarni tutib ol',
+'Новогодняя память':'Yangi yil xotirasi',
+'Новогодняя викторина':'Yangi yil viktorinasi',
+'Очки':'Ochko','Жизни':'Jonlar','Уровень':'Bosqich','Рекорд':'Rekord',
+'Пары':'Juftliklar','Ходы':'Yurishlar','Вопрос':'Savol','Верно':'To‘g‘ri','Серия':'Ketma-ket',
+'Открой две карточки и найди пару!':'Ikkita kartani oching va juftini toping!',
+'Открой две карточки и найди пару!':'Ikkita kartani oching va juftini toping!',
+'Открой две карточки и найди пару!':'Ikkita kartani oching va juftini toping!',
+'Сделано с':'... bilan tayyorlandi',
+'Праздничное настроение':'Bayramona kayfiyat'
 };
 const normalized = Object.fromEntries(Object.entries(translations).map(([ru,uz])=>[ru.trim(),uz.trim()]));
 const reverse = Object.fromEntries(Object.entries(normalized).map(([ru,uz])=>[uz,ru]));
