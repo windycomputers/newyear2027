@@ -77,6 +77,9 @@ header{min-height:100svh;justify-content:flex-start;padding:clamp(22px,5vh,52px)
 .answer:disabled{opacity:.6;cursor:default}
 @media(max-width:480px){.gift-arena{min-height:170px}.memory-tile{height:56px}.answer{min-width:45%;padding:10px 8px}}
 </style>
+<script>
+(()=>{const nav=performance.getEntriesByType('navigation')[0];if(nav&&nav.type==='reload'){for(let i=1;i<=15;i++)sessionStorage.removeItem('windypc_answer_'+i);}})();
+</script>
 </head>
 <body>
 <canvas id="snow"></canvas>
