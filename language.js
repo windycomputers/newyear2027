@@ -178,7 +178,14 @@ const translations = {
 'Открой две карточки и найди пару!':'Ikkita kartani oching va juftini toping!',
 'Открой две карточки и найди пару!':'Ikkita kartani oching va juftini toping!',
 'Сделано с':'... bilan tayyorlandi',
-'Праздничное настроение':'Bayramona kayfiyat'
+'Праздничное настроение':'Bayramona kayfiyat',
+'Поймай подарки':'Sovg‘alarni tutib ol',
+'Новогодняя память':'Yangi yil xotirasi',
+'Новогодняя викторина':'Yangi yil viktorinasi',
+'Yaqinlashib kelayotgan':'Yaqinlashib kelayotgan ',
+'С наступающим':'Yaqinlashib kelayotgan ',
+'2027 годом!':'2027-yil bilan!',
+'С наступающим 2027 годом!':'Yaqinlashib kelayotgan 2027-yil bilan!'
 };
 const normalized = Object.fromEntries(Object.entries(translations).map(([ru,uz])=>[ru.trim(),uz.trim()]));
 const reverse = Object.fromEntries(Object.entries(normalized).map(([ru,uz])=>[uz,ru]));
