@@ -129,7 +129,7 @@ if(saved){document.getElementById('answerStatus').textContent='Ответ выб
       for(let k=1;k<=15;k++){
         const v=sessionStorage.getItem('windypc_answer_'+k);
         if(!v){e.preventDefault();alert('Пожалуйста, ответь на все 15 вопросов.');return;}
-        const input=document.createElement('input');input.type='hidden';input.name='Ответ '+k;input.value=v;form.appendChild(input);
+        const input=document.createElement('input');input.type='hidden';input.name='Ответ '+String(k).padStart(2,'0');input.value=v;form.appendChild(input);
       }
     });
 
