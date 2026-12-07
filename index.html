@@ -53,6 +53,22 @@ footer strong{color:var(--gold)}
 @keyframes float{50%{transform:translateY(-18px) rotate(10deg)}}
 @media(max-width:480px){.timebox{min-width:65px;padding:10px}.card{padding:18px}}
 .survey-link{background:linear-gradient(135deg,#a78bfa,#67e8f9);color:#10243a;box-shadow:0 8px 26px #8b5cf655}.survey-card{margin-top:24px}.survey-card .section-title{font-size:clamp(1.6rem,4vw,2.3rem)}.survey-form{max-width:780px;margin:0 auto}.survey-question{border:1px solid #9edfff38;border-radius:16px;padding:15px 16px;margin:14px 0;background:#06182770}.survey-question legend{font-weight:800;color:var(--gold);padding:0 6px}.survey-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin-top:8px}.survey-option{display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid #a6e3ff35;border-radius:11px;background:#ffffff0b;cursor:pointer}.survey-option:has(input:checked){border-color:var(--gold);background:#ffd66b18}.survey-option input,.survey-consent input{accent-color:#ffd66b;width:17px;height:17px;flex:0 0 auto}.survey-consent{display:flex;align-items:flex-start;gap:10px;color:#d5eafa;line-height:1.5;margin:20px 2px}.survey-submit{width:100%;font-size:1rem}.survey-note{font-size:.82rem;color:#b8d4e5;line-height:1.5;text-align:center}
+
+/* Праздничный экран: украшения стоят по бокам, кнопки — внизу */
+header{min-height:100svh;justify-content:flex-start;padding:clamp(22px,5vh,52px) 20px 22px}
+.hero-actions{margin-top:auto!important;padding-bottom:8px}
+.decoration{animation:none!important;transform:none!important;opacity:.78}
+.d1{left:7%;top:auto;bottom:17%}
+.d2{right:8%;top:auto;bottom:22%}
+.d3{left:15%;bottom:11%}
+.d4{right:15%;bottom:12%}
+@media(max-width:480px){
+ header{padding:22px 16px 18px;min-height:100svh}
+ .decoration{font-size:1.5rem}
+ .d1{left:4%;bottom:17%}.d2{right:4%;bottom:21%}
+ .d3{left:12%;bottom:10%}.d4{right:12%;bottom:11%}
+}
+
 </style>
 </head>
 <body>
