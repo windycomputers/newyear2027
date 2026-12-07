@@ -92,7 +92,20 @@ body{padding:8px 12px 12px!important;min-height:100svh}
 .survey-consent{font-size:.76rem!important;line-height:1.25!important;margin:7px 0!important;gap:6px!important}
 .survey-consent input{width:15px!important;height:15px!important}
 @media(max-height:720px){body{padding-top:5px!important}.question-intro{display:none!important}.question-page h1{font-size:1.15rem!important;margin:2px 0 4px!important}.question-meta{margin:3px 0 4px!important}.progress{margin-bottom:6px!important}.question-cell{padding:6px 9px!important;margin-bottom:5px!important}.survey-options{gap:4px!important}.survey-option{min-height:36px!important;padding:5px 10px!important;font-size:.88rem!important}.nav-row{margin-top:6px!important}.next-btn{min-height:34px!important;padding:7px 12px!important}}
-</style></head><body><canvas id="snow" aria-hidden="true"></canvas><main class="question-page">
+
+/* Праздничные украшения закреплены по краям, а навигация внизу */
+.question-page{min-height:calc(100svh - 20px)!important;display:flex!important;flex-direction:column!important;padding-bottom:62px!important}
+.question-page>.nav-row{margin-top:auto!important;padding-top:12px!important}
+.question-page form#finalForm{display:flex!important;flex:1 0 auto!important;flex-direction:column!important}
+.question-page form#finalForm>.nav-row{margin-top:auto!important;padding-top:12px!important}
+.corner-decor{position:fixed;left:0;right:0;bottom:7px;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;padding:0 12px;pointer-events:none;font-size:clamp(1.35rem,5vw,2.1rem);opacity:.82}
+.corner-decor span:nth-child(2){font-size:.85em;margin-left:8px}
+.corner-decor span:nth-child(3){font-size:1.15em;margin-right:8px}
+#snow{z-index:0!important}
+.question-page{z-index:2!important}
+@media(max-height:720px){.question-page{padding-bottom:48px!important}.corner-decor{bottom:4px;font-size:1.25rem}}
+
+</style></head><body><canvas id="snow" aria-hidden="true"></canvas><div class="corner-decor" aria-hidden="true"><span>❄️</span><span>🎁</span><span>⭐</span><span>🎄</span><span>❄️</span></div><main class="question-page">
 <a class="back-link" href="index.html">← Вернуться к играм</a>
 <p class="question-intro">🎄 Windy PC · Новогодний опрос<br>Выбери один вариант ответа</p>
 <h1>Новогодние вопросы ✨</h1>
