@@ -109,29 +109,29 @@ header{min-height:100svh;justify-content:flex-start;padding:clamp(22px,5vh,52px)
   <div class="games">
     <section class="card">
       <div class="game-icon">🎁</div><h3>Поймай подарки</h3>
-      <p>У тебя 25 секунд! Лови 🎁 и золотые ⭐, но избегай снежков ❄️. Золотая звезда даёт +3 очка.</p>
-      <div class="score">Очки: <span id="giftScore">0</span> · Время: <span id="giftTime">25</span> сек. · Рекорд: <span id="giftBest">0</span></div>
+      <p>Играй сколько угодно! Лови 🎁 и звёзды ⭐, избегай снежков ❄️. Каждые 10 очков уровень становится сложнее.</p>
+      <div class="score">Очки: <span id="giftScore">0</span> · Жизни: <span id="giftLives">3</span> · Уровень: <span id="giftLevel">1</span> · Рекорд: <span id="giftBest">0</span></div>
       <div class="play-area gift-arena" id="giftArea"><button class="btn" id="giftStart">Начать испытание</button></div>
-      <div class="message" id="giftMessage" aria-live="polite">Собери как можно больше подарков!</div>
+      <div class="message" id="giftMessage" aria-live="polite">Три снежка — и игра окончена. Сколько очков наберёшь?</div>
     </section>
     <section class="card">
       <div class="game-icon">🧠</div><h3>Новогодняя память</h3>
-      <p>Найди 6 пар за минимальное число ходов. Запоминай расположение карточек!</p>
-      <div class="score">Пары: <span id="pairs">0</span>/6 · Ходы: <span id="memoryMoves">0</span></div>
+      <p>Найди 8 пар за минимальное число ходов. После победы можно сразу начать новую партию!</p>
+      <div class="score">Пары: <span id="pairs">0</span>/8 · Ходы: <span id="memoryMoves">0</span></div>
       <div class="play-area"><div class="memory-grid" id="memoryGrid"></div></div>
       <div class="message" id="memoryMessage" aria-live="polite">Открой две карточки!</div>
       <button class="btn" id="memoryReset" style="margin-top:12px">Новая партия</button>
     </section>
     <section class="card">
       <div class="game-icon">🎅</div><h3>Новогодняя викторина</h3>
-      <p>10 вопросов разной сложности. На каждый есть 12 секунд — проверь свои знания!</p>
-      <div class="score">Вопрос: <span id="quizNumber">1</span>/10 · Верно: <span id="quizPoints">0</span> · ⏱ <span id="quizTime">12</span></div>
+      <p>Сложные вопросы на логику, науку, географию и историю. Викторина бесконечная — отвечай и набирай рекорд!</p>
+      <div class="score">Вопрос: <span id="quizNumber">1</span> · Верно: <span id="quizPoints">0</span> · Серия: <span id="quizStreak">0</span> · Рекорд: <span id="quizBest">0</span></div>
       <div class="play-area" id="quizArea" style="flex-direction:column">
         <strong id="question">Готов к викторине?</strong>
         <div id="answers" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"></div>
       </div>
-      <div class="message" id="quizMessage" aria-live="polite">Выбирай ответ до окончания времени!</div>
-      <button class="btn" id="quizReset" style="margin-top:12px">Начать заново</button>
+      <div class="message" id="quizMessage" aria-live="polite">Подумай и выбери правильный ответ!</div>
+      <button class="btn" id="quizReset" style="margin-top:12px">Новая викторина</button>
     </section>
   </div>
 
@@ -152,43 +152,54 @@ function updateCountdown(){
 }
 updateCountdown();setInterval(updateCountdown,1000);
 
-// Игра 1: Поймай подарки — бонусы и ловушки
-let giftScore=0,giftTimer=null,giftActive=false,giftLeft=25,giftRound=null;
+// Игра 1: бесконечная охота за подарками — три жизни, растущая сложность
+let giftScore=0,giftLives=3,giftLevel=1,giftActive=false,giftRound=null;
 const giftArea=document.getElementById('giftArea');
 const giftBestKey='windypc_gift_best';
 document.getElementById('giftBest').textContent=localStorage.getItem(giftBestKey)||0;
 document.getElementById('giftStart').addEventListener('click',startGiftGame);
 function startGiftGame(){
- clearInterval(giftTimer);clearInterval(giftRound);giftScore=0;giftLeft=25;giftActive=true;
- document.getElementById('giftScore').textContent='0';document.getElementById('giftTime').textContent=giftLeft;
- document.getElementById('giftMessage').textContent='Поехали! Лови подарки и звёзды!';
- spawnGifts();giftTimer=setInterval(()=>{giftLeft--;document.getElementById('giftTime').textContent=giftLeft;if(giftLeft<=0)finishGiftGame();},1000);
- giftRound=setInterval(spawnGifts,1250);
+ clearInterval(giftRound);giftScore=0;giftLives=3;giftLevel=1;giftActive=true;
+ updateGiftStats();document.getElementById('giftMessage').textContent='Лови подарки! Не попадайся на снежки!';
+ spawnGifts();giftRound=setInterval(spawnGifts,Math.max(430,1150-(giftLevel-1)*65));
+}
+function updateGiftStats(){
+ document.getElementById('giftScore').textContent=giftScore;
+ document.getElementById('giftLives').textContent='❤️'.repeat(giftLives)||'0';
+ document.getElementById('giftLevel').textContent=giftLevel;
 }
 function spawnGifts(){
- if(!giftActive)return;giftArea.innerHTML='';
- ['🎁','🎁','🎁','🎄','⭐','❄️'].sort(()=>Math.random()-.5).forEach(symbol=>{
+ if(!giftActive)return;
+ const traps=Math.min(1+Math.floor((giftLevel-1)/2),4);
+ const items=['🎁','🎁','🎁','🎄','⭐',...Array(traps).fill('❄️')].sort(()=>Math.random()-.5);
+ giftArea.innerHTML='';
+ items.forEach(symbol=>{
   const b=document.createElement('button');b.className='gift';b.type='button';b.textContent=symbol;
-  b.setAttribute('aria-label',symbol==='❄️'?'Снежок — избегай':'Поймать '+symbol);
-  b.onclick=()=>{if(!giftActive||b.disabled)return;b.disabled=true;
-   if(symbol==='❄️'){giftScore=Math.max(0,giftScore-2);document.getElementById('giftMessage').textContent='Ой! Снежок отнял 2 очка ❄️';}
-   else if(symbol==='⭐'){giftScore+=3;document.getElementById('giftMessage').textContent='Золотая звезда! +3 ⭐';}
+  b.onclick=()=>{
+   if(!giftActive||b.disabled)return;b.disabled=true;b.style.opacity='.25';
+   if(symbol==='❄️'){
+    giftLives--;document.getElementById('giftMessage').textContent='Попался снежок! Минус одна жизнь ❄️';
+    if(giftLives<=0){updateGiftStats();finishGiftGame();return;}
+   }else if(symbol==='⭐'){giftScore+=3;document.getElementById('giftMessage').textContent='Супер! Золотая звезда: +3 ⭐';}
    else{giftScore++;document.getElementById('giftMessage').textContent='Подарок пойман! +1 🎁';}
-   document.getElementById('giftScore').textContent=giftScore;b.style.opacity='.25';
-  };giftArea.appendChild(b);
+   const nextLevel=Math.floor(giftScore/10)+1;
+   if(nextLevel>giftLevel){giftLevel=nextLevel;clearInterval(giftRound);giftRound=setInterval(spawnGifts,Math.max(430,1150-(giftLevel-1)*65));document.getElementById('giftMessage').textContent='Новый уровень '+giftLevel+'! Стало сложнее ⚡';}
+   updateGiftStats();
+  };
+  giftArea.appendChild(b);
  });
 }
 function finishGiftGame(){
- giftActive=false;clearInterval(giftTimer);clearInterval(giftRound);
+ giftActive=false;clearInterval(giftRound);
  const best=Number(localStorage.getItem(giftBestKey)||0);
  if(giftScore>best){localStorage.setItem(giftBestKey,giftScore);document.getElementById('giftBest').textContent=giftScore;}
- giftArea.innerHTML='<strong>🎉 Раунд завершён!</strong><button class="btn" id="giftAgain">Ещё раз</button>';
+ giftArea.innerHTML='<strong>🏁 Игра окончена!</strong><button class="btn" id="giftAgain">Играть ещё</button>';
  document.getElementById('giftAgain').onclick=startGiftGame;
- document.getElementById('giftMessage').textContent='Твой результат: '+giftScore+' очков. '+(giftScore>=25?'Невероятно! Ты мастер подарков!':'Попробуй побить свой рекорд!');
+ document.getElementById('giftMessage').textContent='Результат: '+giftScore+' очков. '+(giftScore>=40?'Невероятная ловкость! 🏆':'Попробуй побить свой рекорд!');
 }
 
-// Игра 2: память — 6 пар, считаем ходы
-const symbols=['🎄','🎁','⛄','⭐','🔔','🧸'];
+// Игра 2: память — 8 пар, рекорд по минимальному числу ходов
+const symbols=['🎄','🎁','⛄','⭐','🔔','🧸','🕯️','❄️'];
 let first=null,lock=false,matches=0,moves=0;
 function setupMemory(){
  const grid=document.getElementById('memoryGrid');grid.innerHTML='';first=null;lock=false;matches=0;moves=0;
@@ -203,51 +214,82 @@ function setupMemory(){
    moves++;document.getElementById('memoryMoves').textContent=moves;
    if(first.dataset.symbol===tile.dataset.symbol){
     first.classList.add('matched');tile.classList.add('matched');matches++;document.getElementById('pairs').textContent=matches;first=null;
-    if(matches===6)document.getElementById('memoryMessage').textContent='🏆 Все пары найдены за '+moves+' ходов!';
-   }else{lock=true;const prev=first;first=null;setTimeout(()=>{prev.textContent='❔';tile.textContent='❔';prev.classList.remove('revealed');tile.classList.remove('revealed');lock=false;},850);}
+    if(matches===8){
+     const key='windypc_memory_best',best=Number(localStorage.getItem(key)||9999);
+     if(moves<best)localStorage.setItem(key,moves);
+     document.getElementById('memoryMessage').textContent='🏆 Победа за '+moves+' ходов! Рекорд: '+Math.min(moves,Number(localStorage.getItem(key)||moves))+'. Нажми «Новая партия» и попробуй улучшить результат.';
+    }
+   }else{lock=true;const prev=first;first=null;setTimeout(()=>{prev.textContent='❔';tile.textContent='❔';prev.classList.remove('revealed');tile.classList.remove('revealed');lock=false;},800);}
   });grid.appendChild(tile);
  });
 }
 document.getElementById('memoryReset').addEventListener('click',setupMemory);setupMemory();
 
-// Игра 3: викторина — 10 вопросов, случайный порядок и таймер
+// Игра 3: бесконечная сложная викторина — вопросы перемешиваются по кругу
 const questionBank=[
- {q:'Какой месяц начинает новый год?',a:['Декабрь','Январь','Февраль','Март'],c:1},
- {q:'Как называется узор из ледяных кристаллов на окне?',a:['Роса','Иней','Пыль','Туман'],c:1},
- {q:'Сколько лучей обычно у снежинки?',a:['Четыре','Пять','Шесть','Восемь'],c:2},
- {q:'Какой праздник отмечают 1 января?',a:['День знаний','Новый год','День города','День спорта'],c:1},
- {q:'Как называется сильная снежная буря?',a:['Метель','Засуха','Гроза','Жара'],c:0},
- {q:'В каком полушарии декабрь — начало лета?',a:['Северном','Южном','В обоих','Ни в одном'],c:1},
- {q:'Какой предмет помогает кататься по льду?',a:['Ласты','Коньки','Самокат','Ролики'],c:1},
- {q:'Как называется календарь ожидания праздника?',a:['Атлас','Алфавит','Адвент-календарь','Ежедневник'],c:2},
- {q:'Какой газ составляет большую часть воздуха?',a:['Кислород','Азот','Углекислый газ','Водород'],c:1},
- {q:'Какое время года наступает после зимы?',a:['Осень','Лето','Весна','Зима'],c:2},
- {q:'Какой цвет часто бывает у новогодней мишуры?',a:['Серебристый','Коричневый','Бежевый','Чёрный'],c:0},
- {q:'Как называется украшенная огоньками электрическая гирлянда?',a:['Лампочки','Гирлянда','Фонарь','Прожектор'],c:1}
+ {q:'Почему у Земли есть времена года?',a:['Из-за изменения расстояния до Солнца','Из-за наклона земной оси','Из-за изменения размера Солнца','Из-за вращения Луны'],c:1},
+ {q:'Какой океан самый глубокий?',a:['Атлантический','Индийский','Тихий','Северный Ледовитый'],c:2},
+ {q:'Какое число является простым?',a:['21','27','29','33'],c:2},
+ {q:'Какой газ растения поглощают при фотосинтезе?',a:['Кислород','Углекислый газ','Азот','Водород'],c:1},
+ {q:'Столица Австралии — это…',a:['Сидней','Мельбурн','Канберра','Перт'],c:2},
+ {q:'Сколько градусов в сумме углов треугольника на плоскости?',a:['90°','180°','270°','360°'],c:1},
+ {q:'Как называется переход жидкости в газ?',a:['Конденсация','Замерзание','Испарение','Плавление'],c:2},
+ {q:'Какая планета вращается почти «лёжа на боку»?',a:['Марс','Уран','Меркурий','Венера'],c:1},
+ {q:'Кто написал роман «Двадцать тысяч лье под водой»?',a:['Марк Твен','Жюль Верн','Артур Конан Дойл','Джек Лондон'],c:1},
+ {q:'Какой материк пересекают все меридианы?',a:['Африка','Евразия','Антарктида','Австралия'],c:2},
+ {q:'Чему равен квадрат числа 15?',a:['125','200','225','250'],c:2},
+ {q:'Какой органоид клетки называют «энергетической станцией»?',a:['Ядро','Рибосома','Митохондрия','Мембрана'],c:2},
+ {q:'Какое из этих государств не имеет выхода к морю?',a:['Вьетнам','Монголия','Норвегия','Португалия'],c:1},
+ {q:'Как называется наука о землетрясениях?',a:['Метеорология','Сейсмология','Экология','Геология'],c:1},
+ {q:'Какое число продолжает ряд 2, 6, 12, 20, 30, …?',a:['36','40','42','44'],c:2},
+ {q:'Какой металл обозначается химическим символом Fe?',a:['Медь','Железо','Серебро','Фтор'],c:1},
+ {q:'В каком веке началась Первая мировая война?',a:['XVIII','XIX','XX','XXI'],c:2},
+ {q:'Как называется самая длинная параллель Земли?',a:['Тропик Рака','Экватор','Полярный круг','Нулевой меридиан'],c:1},
+ {q:'Сколько сторон у правильного шестиугольника?',a:['Пять','Шесть','Семь','Восемь'],c:1},
+ {q:'Какой язык программирования часто используют для веб-страниц вместе с HTML?',a:['JavaScript','SQL','C','Pascal'],c:0},
+ {q:'Что измеряется в паскалях?',a:['Мощность','Давление','Скорость','Электрический заряд'],c:1},
+ {q:'Какая часть речи отвечает на вопросы «что делать?» и «что сделать?»',a:['Имя существительное','Глагол','Прилагательное','Наречие'],c:1},
+ {q:'Какое озеро самое глубокое в мире?',a:['Виктория','Байкал','Каспийское море','Титикака'],c:1},
+ {q:'Сколько хромосом обычно в клетке тела человека?',a:['23','44','46','48'],c:2},
+ {q:'Как называется число, которое делится только на 1 и само себя?',a:['Составное','Простое','Отрицательное','Дробное'],c:1},
+ {q:'Какой прибор измеряет атмосферное давление?',a:['Термометр','Барометр','Гигрометр','Анемометр'],c:1},
+ {q:'Какая кровь движется от сердца по артериям?',a:['Всегда только венозная','Обычно насыщенная кислородом','Всегда без кислорода','Только смешанная'],c:1},
+ {q:'Какой материк самый маленький по площади?',a:['Европа','Антарктида','Австралия','Южная Америка'],c:2},
+ {q:'Если все зипы — зопы, а все зопы — зупы, то все зипы…',a:['Зупы','Не зупы','Зипы не существуют','Нельзя определить'],c:0},
+ {q:'Как называется результат умножения?',a:['Сумма','Разность','Произведение','Частное'],c:2}
 ];
-let quizDeck=[],qi=0,quizScore=0,quizAnswered=false,quizClock=null,quizSeconds=12;
+let quizDeck=[],qi=0,quizScore=0,quizStreak=0,quizBest=Number(localStorage.getItem('windypc_quiz_best')||0),quizAnswered=false;
+document.getElementById('quizBest').textContent=quizBest;
 function resetQuiz(){
- clearInterval(quizClock);quizDeck=[...questionBank].sort(()=>Math.random()-.5).slice(0,10);
- qi=0;quizScore=0;document.getElementById('quizPoints').textContent='0';
- document.getElementById('quizMessage').textContent='Вперёд! У тебя 12 секунд на каждый вопрос.';renderQuiz();
+ quizDeck=[...questionBank].sort(()=>Math.random()-.5);qi=0;quizScore=0;quizStreak=0;
+ document.getElementById('quizPoints').textContent='0';document.getElementById('quizStreak').textContent='0';
+ document.getElementById('quizMessage').textContent='Викторина началась! Вопросы будут становиться неожиданнее.';
+ renderQuiz();
 }
 function renderQuiz(){
- clearInterval(quizClock);quizAnswered=false;quizSeconds=12;
- document.getElementById('quizNumber').textContent=Math.min(qi+1,10);document.getElementById('quizTime').textContent=quizSeconds;
+ quizAnswered=false;
+ if(qi>=quizDeck.length){quizDeck=[...questionBank].sort(()=>Math.random()-.5);qi=0;document.getElementById('quizMessage').textContent='Новый круг вопросов! Продолжай улучшать рекорд.';}
  const q=quizDeck[qi],answers=document.getElementById('answers');answers.innerHTML='';
- if(!q){document.getElementById('question').textContent='Викторина завершена!';document.getElementById('quizTime').textContent='—';
-  document.getElementById('quizMessage').textContent='Твой результат: '+quizScore+' из 10. '+(quizScore>=9?'Фантастика! 🏆':quizScore>=7?'Отличный результат! 🎉':quizScore>=5?'Хорошая работа! ⭐':'Попробуй ещё раз и побей результат!');return;}
+ document.getElementById('quizNumber').textContent=qi+1;
  document.getElementById('question').textContent=q.q;
  q.a.map((label,index)=>({label,correct:index===q.c})).sort(()=>Math.random()-.5).forEach(item=>{
   const b=document.createElement('button');b.className='answer';b.textContent=item.label;b.onclick=()=>answerQuiz(item.correct);answers.appendChild(b);
  });
- quizClock=setInterval(()=>{quizSeconds--;document.getElementById('quizTime').textContent=quizSeconds;if(quizSeconds<=0)answerQuiz(false,true);},1000);
 }
-function answerQuiz(correct,timedOut=false){
- if(quizAnswered)return;quizAnswered=true;clearInterval(quizClock);
- if(correct){quizScore++;document.getElementById('quizPoints').textContent=quizScore;document.getElementById('quizMessage').textContent='Верно! +1 балл ⭐';}
- else document.getElementById('quizMessage').textContent=timedOut?'Время вышло! ⏰':'Не угадал(а)! Следующий вопрос будет сложнее.';
- document.querySelectorAll('#answers button').forEach(b=>b.disabled=true);setTimeout(()=>{qi++;renderQuiz();},950);
+function answerQuiz(correct){
+ if(quizAnswered)return;quizAnswered=true;
+ if(correct){
+  quizScore++;quizStreak++;document.getElementById('quizPoints').textContent=quizScore;
+  document.getElementById('quizStreak').textContent=quizStreak;
+  document.getElementById('quizMessage').textContent='Правильно! Отличная работа ⭐';
+  if(quizScore>quizBest){quizBest=quizScore;localStorage.setItem('windypc_quiz_best',quizBest);document.getElementById('quizBest').textContent=quizBest;}
+ }else{
+  quizStreak=0;document.getElementById('quizStreak').textContent='0';
+  document.getElementById('quizMessage').textContent='Пока неверно. Правильный ответ: '+quizDeck[qi].a[quizDeck[qi].c]+'. Не сдавайся!';
+ }
+ document.querySelectorAll('#answers button').forEach(b=>b.disabled=true);
+ const next=document.createElement('button');next.className='btn';next.textContent='Следующий вопрос →';next.style.marginTop='8px';
+ next.onclick=()=>{qi++;renderQuiz();};document.getElementById('answers').appendChild(next);
 }
 document.getElementById('quizReset').addEventListener('click',resetQuiz);resetQuiz();
 
