@@ -117,7 +117,7 @@ const translations = {
 'Какая птица не умеет летать, но хорошо плавает?':'Qaysi qush ucha olmaydi, ammo yaxshi suzadi?',
 'Если сегодня среда, какой день будет через 3 дня?':'Bugun chorshanba bo‘lsa, 3 kundan keyin qaysi kun bo‘ladi?',
 'Как называется число, которое получается при сложении?':'Qo‘shish natijasida hosil bo‘lgan son nima deyiladi?',
-'Марс':'Mars','Сатурн':'Saturn','Венера':'Venera','Меркурий':'Merkuriy','Пекин':'Pekin','Токио':'Tokio','Сеул':'Seul','Бангкок':'Bangkok',
+'Атлантический':'Atlantika','Тихий':'Tinch okean','Северный Ледовитый':'Shimoliy Muz okeani','Марс':'Mars','Сатурн':'Saturn','Венера':'Venera','Меркурий':'Merkuriy','Пекин':'Pekin','Токио':'Tokio','Сеул':'Seul','Бангкок':'Bangkok',
 'Африканский слон':'Afrika fili','Синий кит':'Ko‘k kit','Жираф':'Jirafa','Белый медведь':'Oq ayiq','Азот':'Azot','Кислород':'Kislorod','Гелий':'Geliy','Углекислый газ':'Karbonat angidrid',
 'Испарение':'Bug‘lanish','Таяние':'Erish','Замерзание':'Muzlash','Кипение':'Qaynash','Шарль Перро':'Sharl Perro','Ханс Кристиан Андерсен':'Hans Kristian Andersen','Братья Гримм':'Grimm aka-ukalari','Александр Пушкин':'Aleksandr Pushkin',
 'Африка':'Afrika','Европа':'Yevropa','Евразия':'Yevrosiyo','Австралия':'Avstraliya','Шесть':'Olti','Семь':'Yetti','Восемь':'Sakkiz','Десять':'O‘n',
@@ -132,7 +132,8 @@ const translations = {
 'Пятница':'Juma','Суббота':'Shanba','Воскресенье':'Yakshanba','Понедельник':'Dushanba',
 '120':'120','130':'130','150':'150','180':'180','86':'86','92':'92','96':'96','108':'108'
 };
-const reverse = Object.fromEntries(Object.entries(translations).map(([ru,uz])=>[uz,ru]));
+const normalized = Object.fromEntries(Object.entries(translations).map(([ru,uz])=>[ru.trim(),uz.trim()]));
+const reverse = Object.fromEntries(Object.entries(normalized).map(([ru,uz])=>[uz,ru]));
 let lang = localStorage.getItem('windypc_language') || 'ru';
 const trimKeep = s => ({lead:(s.match(/^\s*/)||[''])[0],trail:(s.match(/\s*$/)||[''])[0],core:s.trim()});
 function translateNode(node){
@@ -141,7 +142,7 @@ function translateNode(node){
  if(next && next!==p.core) node.nodeValue=p.lead+next+p.trail;
 }
 function translateAttributes(root=document){
- const dict=lang==='uz'?translations:reverse;
+ const dict=lang==='uz'?normalized:reverse;
  root.querySelectorAll?.('[placeholder],[title],[aria-label]').forEach(el=>{
   for(const a of ['placeholder','title','aria-label']) if(el.hasAttribute(a)){const v=el.getAttribute(a);if(dict[v])el.setAttribute(a,dict[v]);}
  });
@@ -151,7 +152,7 @@ function applyLanguage(){
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  let node;while(node=walker.nextNode())translateNode(node);
  translateAttributes();
- document.title=(lang==='uz'?(translations[document.title]||document.title):(reverse[document.title]||document.title));
+ document.title=(lang==='uz'?(normalized[document.title]||document.title):(reverse[document.title]||document.title));
  updateSwitch();
 }
 function updateSwitch(){
@@ -183,6 +184,6 @@ switcher.querySelector('#langUZ').addEventListener('click',()=>setLanguage('uz')
 const observer=new MutationObserver(records=>{for(const record of records){if(record.type==='characterData')translateNode(record.target);else record.addedNodes.forEach(n=>{if(n.nodeType===Node.TEXT_NODE)translateNode(n);else if(n.nodeType===Node.ELEMENT_NODE){const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode())translateNode(t);translateAttributes(n);}});}});
 observer.observe(document.body,{subtree:true,childList:true,characterData:true});
 const originalAlert=window.alert.bind(window);
-window.alert=(message)=>originalAlert(lang==='uz'?(translations[String(message)]||String(message)):String(message));
+window.alert=(message)=>originalAlert(lang==='uz'?(normalized[String(message)]||String(message)):String(message));
 applyLanguage();
 })();
