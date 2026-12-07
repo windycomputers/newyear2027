@@ -131,6 +131,34 @@ const translations = {
 'Орёл':'Burgut','Пингвин':'Pingvin','Ласточка':'Qaldirg‘och','Сокол':'Lochin','Навруз':'Navro‘z','День независимости':'Mustaqillik kuni','День учителя':'O‘qituvchilar kuni','Новый год':'Yangi yil',
 'Пятница':'Juma','Суббота':'Shanba','Воскресенье':'Yakshanba','Понедельник':'Dushanba',
 '120':'120','130':'130','150':'150','180':'180','86':'86','92':'92','96':'96','108':'108'
+
+'С наступающим':'Yaqinlashib kelayotgan',
+'2027 годом!':'2027-yil bilan!',
+'С Новым 2027 годом!':'Yangi 2027-yil muborak bo‘lsin!',
+'Попался снежок! Минус одна жизнь ❄️':'Qor to‘piga tegdingiz! Bir jon kamaydi ❄️',
+'Супер! Золотая звезда: +3 ⭐':'Ajoyib! Oltin yulduz: +3 ⭐',
+'Подарок пойман! +1 🎁':'Sovg‘a ushlandi! +1 🎁',
+'Новый уровень ':'Yangi bosqich ',
+'! Стало сложнее ⚡':'! Endi qiyinroq ⚡',
+'Невероятная ловкость! 🏆':'Ajoyib chaqqonlik! 🏆',
+'Попробуй побить свой рекорд!':'Rekordingizni yangilashga harakat qiling!',
+'Результат: ':'Natija: ',
+' очков. ':' ochko. ',
+'Открой две карточки и найди пару!':'Ikkita kartani oching va juftini toping!',
+'Пара найдена!':'Juftlik topildi!',
+'Отлично! Все пары найдены за ':'Ajoyib! Barcha juftliklar topildi. Urinishlar soni: ',
+' ходов! Рекорд: ':' ta yurish! Rekord: ',
+'Новая игра началась!':'Yangi o‘yin boshlandi!',
+'Викторина началась! Вопросы будут становиться неожиданнее.':'Viktorina boshlandi! Savollar tobora qiziqarli bo‘ladi.',
+'Новый круг вопросов! Продолжай улучшать рекорд.':'Savollarning yangi davrasi! Rekordingizni yangilashda davom eting.',
+'Правильно! Отличная работа ⭐':'To‘g‘ri! Ajoyib! ⭐',
+'Пока неверно. Правильный ответ: ':'Hozircha noto‘g‘ri. To‘g‘ri javob: ',
+'Верно!':'To‘g‘ri!',
+'Неверно!':'Noto‘g‘ri!',
+' очков':' ochko',
+'Ответ выбран ✓':'Javob tanlandi ✓',
+'Имя сохранено ✓':'Ism saqlandi ✓',
+'Имя не указано':'Ism kiritilmagan'
 };
 const normalized = Object.fromEntries(Object.entries(translations).map(([ru,uz])=>[ru.trim(),uz.trim()]));
 const reverse = Object.fromEntries(Object.entries(normalized).map(([ru,uz])=>[uz,ru]));
@@ -138,7 +166,7 @@ let lang = localStorage.getItem('windypc_language') || 'ru';
 const trimKeep = s => ({lead:(s.match(/^\s*/)||[''])[0],trail:(s.match(/\s*$/)||[''])[0],core:s.trim()});
 function translateNode(node){
  if(node.nodeType!==Node.TEXT_NODE || !node.nodeValue.trim()) return;
- const p=trimKeep(node.nodeValue), dict=lang==='uz'?translations:reverse, next=dict[p.core];
+ const p=trimKeep(node.nodeValue), dict=lang==='uz'?normalized:reverse, next=dict[p.core];
  if(next && next!==p.core) node.nodeValue=p.lead+next+p.trail;
 }
 function translateAttributes(root=document){
