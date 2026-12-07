@@ -10,8 +10,8 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(ellipse at 50% 0%,#17466a 0,#0b2943 42%,#061522 100%);min-height:100vh;overflow-x:hidden}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
-header{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 20px 70px;position:relative;isolation:isolate}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+header{position:relative;z-index:1;min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 20px 70px;position:relative;isolation:isolate}
 .glow{position:absolute;width:min(75vw,620px);height:min(75vw,620px);border-radius:50%;background:#5acbff20;filter:blur(55px);z-index:-1}
 .eyebrow{color:var(--ice);letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;font-weight:700}
 h1{font-size:clamp(2.6rem,8vw,6.5rem);line-height:1.02;margin:18px 0;color:#fff;text-shadow:0 5px 35px #7bd8ff70}
@@ -28,7 +28,7 @@ h1 span{display:block;color:var(--gold)}
 .hero-actions{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
 .hero-actions .btn{white-space:nowrap}
 @media(max-width:480px){.hero-actions{flex-direction:column;width:100%;max-width:330px}.hero-actions .btn{width:100%;font-size:.92rem;padding:13px 14px}}
-main{max-width:1100px;margin:auto;padding:0 18px 70px}
+main{position:relative;z-index:1;max-width:1100px;margin:auto;padding:0 18px 70px}
 .section-title{text-align:center;font-size:clamp(1.8rem,5vw,3rem);margin:15px 0 8px}
 .section-sub{text-align:center;color:#c7dfef;margin:0 0 28px}
 .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
@@ -46,7 +46,7 @@ main{max-width:1100px;margin:auto;padding:0 18px 70px}
 .memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;width:100%;max-width:260px}
 .memory-tile{height:54px;border:1px solid #a6e3ff55;border-radius:10px;background:#16405c;color:white;font-size:1.5rem;cursor:pointer}
 .memory-tile.revealed{background:#fff;color:#123}
-footer{text-align:center;padding:35px 16px 45px;color:#b8d4e5}
+footer{position:relative;z-index:1;text-align:center;padding:35px 16px 45px;color:#b8d4e5}
 footer strong{color:var(--gold)}
 .decoration{position:absolute;font-size:2rem;opacity:.65;animation:float 5s ease-in-out infinite}
 .d1{left:8%;top:22%}.d2{right:10%;top:28%;animation-delay:1s}.d3{left:15%;bottom:12%;animation-delay:2s}.d4{right:14%;bottom:13%;animation-delay:3s}
@@ -58,11 +58,11 @@ footer strong{color:var(--gold)}
 header{min-height:100svh;justify-content:flex-start;padding:clamp(22px,5vh,52px) 20px 22px}
 .hero-actions{margin-top:auto!important;padding-bottom:8px}
 .decoration{animation:none!important;transform:none!important;opacity:.78}
-.d3{left:15%;bottom:11%}
+
 @media(max-width:480px){
  header{padding:22px 16px 18px;min-height:100svh}
  .decoration{font-size:1.5rem}
- .d3{left:12%;bottom:10%}
+
 }
 
 
@@ -82,7 +82,7 @@ header{min-height:100svh;justify-content:flex-start;padding:clamp(22px,5vh,52px)
 <canvas id="snow"></canvas>
 <header>
   <div class="glow"></div>
-  <div class="decoration d3">🎁</div>
+
   <div class="eyebrow">Зимняя сказка уже близко</div>
   <div class="hero-tree" aria-hidden="true">🎄</div>
   <h1>С наступающим <span>2027 годом!</span></h1>
