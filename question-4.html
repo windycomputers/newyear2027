@@ -91,6 +91,35 @@ body{padding:22px 14px 60px}.question-page{max-width:780px;margin:0 auto}.back-l
 .question-cell{display:block;width:100%;box-sizing:border-box;margin:0 0 14px;padding:12px 16px;border:1px solid #9edfff55;border-radius:14px;background:linear-gradient(135deg,#ffffff18,#ffffff0a);color:#ffd66b;font-size:1.05rem;font-weight:800;line-height:1.35}
 .survey-options{margin-top:0!important}
 @media(max-width:480px){.question-cell{padding:11px 14px;font-size:1rem;border-radius:13px;margin-bottom:12px}}
+
+/* Разрешаем прокрутку страницы на телефонах и компьютерах */
+html, body {
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+body {
+  min-height: 100vh !important;
+  touch-action: pan-y !important;
+  -webkit-overflow-scrolling: touch;
+}
+.question-page {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding-bottom: 70px !important;
+}
+.survey-question, .survey-options, .survey-option, .nav-row {
+  max-height: none !important;
+  overflow: visible !important;
+}
+#snow {
+  position: fixed !important;
+  pointer-events: none !important;
+}
+
 </style></head><body><canvas id="snow" aria-hidden="true"></canvas><main class="question-page">
 <a class="back-link" href="index.html">← Вернуться к играм</a>
 <p class="question-intro">🎄 Windy PC · Новогодний опрос<br>Выбери один вариант ответа</p>
