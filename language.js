@@ -223,13 +223,13 @@ function setLanguage(next){
 }
 const style=document.createElement('style');
 style.textContent=`
-#languageSwitch{position:fixed;top:0;left:0;right:0;z-index:10000;display:flex;justify-content:flex-end;align-items:center;gap:3px;padding:8px clamp(12px,3vw,28px);border:0;border-bottom:1px solid #9edfff38;border-radius:0;background:rgba(5,20,36,.72);box-shadow:0 5px 22px #0003;backdrop-filter:blur(12px);font:700 13px/1 system-ui,sans-serif}
-#languageSwitch button{border:0;border-radius:999px;padding:9px 13px;background:transparent;color:#d8eaff;cursor:pointer;transition:background .25s,color .25s,transform .25s}
+#languageSwitch{position:fixed;top:12px;right:12px;left:auto;z-index:10000;display:flex;justify-content:center;align-items:center;gap:2px;width:max-content;padding:4px;border:1px solid #9edfff55;border-radius:999px;background:rgba(5,20,36,.82);box-shadow:0 4px 16px #0004;backdrop-filter:blur(12px);font:700 11px/1 system-ui,sans-serif}
+#languageSwitch button{border:0;border-radius:999px;padding:7px 10px;background:transparent;color:#d8eaff;cursor:pointer;transition:background .25s,color .25s,transform .25s}
 #languageSwitch button.active{background:linear-gradient(135deg,#ffe69a,#ffbd4a);color:#173047}
 #languageSwitch button:active{transform:scale(.94)}
 body>*:not(#languageSwitch){transition:opacity .16s ease,filter .16s ease}
 body.lang-changing>*:not(#languageSwitch){opacity:.2;filter:blur(1px)}
-@media(max-width:480px){#languageSwitch{padding:7px 10px}#languageSwitch button{padding:8px 11px}}
+@media(max-width:480px){#languageSwitch{top:9px;right:9px;padding:3px}#languageSwitch button{padding:6px 8px}}
 `;
 document.head.appendChild(style);
 const switcher=document.createElement('div');switcher.id='languageSwitch';switcher.innerHTML='<button type="button" id="langRU">RU</button><button type="button" id="langUZ">UZ</button>';
