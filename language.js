@@ -143,7 +143,7 @@ const translations = {
 'Пятница':'Juma','Суббота':'Shanba','Воскресенье':'Yakshanba','Понедельник':'Dushanba',
 '120':'120','130':'130','150':'150','180':'180','86':'86','92':'92','96':'96','108':'108',
 'С наступающим':'Yaqinlashib kelayotgan',
-'2027 годом!':'2027-yil bilan!',
+'2027 годом!':'2027-yil!',
 'С Новым 2027 годом!':'Yangi 2027-yil muborak bo‘lsin!',
 'Попался снежок! Минус одна жизнь ❄️':'Qor to‘piga tegdingiz! Bir jon kamaydi ❄️',
 'Супер! Золотая звезда: +3 ⭐':'Ajoyib! Oltin yulduz: +3 ⭐',
@@ -183,7 +183,7 @@ const translations = {
 'Новогодняя память':'Yangi yil xotirasi',
 'Новогодняя викторина':'Yangi yil viktorinasi',
 'С наступающим':'Yaqinlashib kelayotgan ',
-'2027 годом!':'2027-yil bilan!',
+'2027 годом!':'2027-yil!',
 'С наступающим 2027 годом!':'Yaqinlashib kelayotgan 2027-yil bilan!'
 };
 const normalized = Object.fromEntries(Object.entries(translations).map(([ru,uz])=>[ru.trim(),uz.trim()]));
@@ -196,7 +196,7 @@ function translateNode(node){
  // Заголовок разбит HTML на два текстовых узла — переводим обе части отдельно и сохраняем пробел.
  if(p.core==='С наступающим' && lang==='uz'){node.nodeValue=p.lead+'Yaqinlashib kelayotgan'+(p.trail||' ');return;}
  if(p.core==='Yaqinlashib kelayotgan' && lang==='ru'){node.nodeValue=p.lead+'С наступающим'+(p.trail||' ');return;}
- if(p.core==='2027 годом!' && lang==='uz'){node.nodeValue=p.lead+'2027-yil bilan!'+p.trail;return;}
+ if(p.core==='2027 годом!' && lang==='uz'){node.nodeValue=p.lead+'2027-yil!'+p.trail;return;}
  if(p.core==='2027-yil bilan!' && lang==='ru'){node.nodeValue=p.lead+'2027 годом!'+p.trail;return;}
  const dict=lang==='uz'?normalized:reverse, next=dict[p.core];
  if(next && next!==p.core) node.nodeValue=p.lead+next+p.trail;
