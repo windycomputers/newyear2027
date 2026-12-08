@@ -236,7 +236,7 @@ style.textContent=`
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#languageSwitch{background:rgba(20,43,66,.94)}}
 body>*:not(#languageSwitch){transition:opacity .16s ease,filter .16s ease}
 body.lang-changing>*:not(#languageSwitch){opacity:.2;filter:blur(1px)}
-@media(max-width:480px){#languageSwitch{top:9px;right:9px;padding:4px}#languageSwitch button{min-width:31px;padding:7px 9px}}
+@media(max-width:480px){#languageSwitch{top:9px;right:9px;left:auto;flex-direction:column;gap:2px;padding:4px}#languageSwitch button{min-width:31px;padding:7px 9px;width:100%}}
 
 #languageSwitch button{border:1px solid transparent!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none;-webkit-backdrop-filter:none}
 #languageSwitch button.active{background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(220,239,255,.58))!important;color:#173047!important}
