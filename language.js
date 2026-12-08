@@ -238,54 +238,6 @@ body>*:not(#languageSwitch){transition:opacity .16s ease,filter .16s ease}
 body.lang-changing>*:not(#languageSwitch){opacity:.2;filter:blur(1px)}
 @media(max-width:480px){#languageSwitch{top:9px;right:9px;padding:4px}#languageSwitch button{min-width:31px;padding:7px 9px}}
 
-/* Единый стиль Liquid Glass для кнопок сайта */
-:root{--glass-edge:rgba(255,255,255,.42);--glass-fill:linear-gradient(145deg,rgba(255,255,255,.24),rgba(210,235,255,.09) 52%,rgba(255,255,255,.13))}
-button,.btn,.back-link,.prev-btn,.survey-option{
- -webkit-appearance:none;appearance:none;
- border:1px solid var(--glass-edge)!important;
- background:var(--glass-fill)!important;
- color:#f4f9ff!important;
- border-radius:999px!important;
- box-shadow:inset 0 1px 1px rgba(255,255,255,.38),inset 0 -1px 1px rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.2)!important;
- backdrop-filter:blur(18px) saturate(175%);
- -webkit-backdrop-filter:blur(18px) saturate(175%);
- text-decoration:none;
- transition:transform .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease,filter .22s ease;
-}
-button:hover,.btn:hover,.back-link:hover,.prev-btn:hover,.survey-option:hover{
- background:linear-gradient(145deg,rgba(255,255,255,.36),rgba(190,225,255,.16))!important;
- border-color:rgba(255,255,255,.7)!important;
- transform:translateY(-1px);
- box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 9px 24px rgba(0,0,0,.24)!important;
-}
-button:active,.btn:active,.back-link:active,.prev-btn:active,.survey-option:active{
- transform:scale(.97);
- filter:brightness(1.12);
-}
-button:focus-visible,.btn:focus-visible,.back-link:focus-visible,.prev-btn:focus-visible,.survey-option:focus-within{
- outline:2px solid rgba(190,230,255,.9);outline-offset:3px;
-}
-.answer,.next-btn,.survey-submit,.survey-link{
- background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(170,220,255,.13))!important;
- color:#fff!important;
- border:1px solid rgba(255,255,255,.52)!important;
-}
-.gift,.memory-tile{
- background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(150,205,245,.09))!important;
- color:#fff!important;border:1px solid rgba(255,255,255,.4)!important;
- border-radius:16px!important;
- box-shadow:inset 0 1px 1px rgba(255,255,255,.32),0 5px 14px rgba(0,0,0,.2)!important;
- backdrop-filter:blur(16px) saturate(170%);
- -webkit-backdrop-filter:blur(16px) saturate(170%);
-}
-.memory-tile.revealed,.memory-tile.matched{
- background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(205,235,255,.7))!important;color:#123047!important;
-}
-.survey-option:has(input:checked){
- background:linear-gradient(145deg,rgba(255,226,145,.34),rgba(255,255,255,.13))!important;
- border-color:rgba(255,225,145,.88)!important;
- box-shadow:inset 0 1px 1px rgba(255,255,255,.4),0 0 18px rgba(255,214,107,.15)!important;
-}
 #languageSwitch button{border:1px solid transparent!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none;-webkit-backdrop-filter:none}
 #languageSwitch button.active{background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(220,239,255,.58))!important;color:#173047!important}
 `;
