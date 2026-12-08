@@ -182,7 +182,6 @@ const translations = {
 'Поймай подарки':'Sovg‘alarni tutib ol',
 'Новогодняя память':'Yangi yil xotirasi',
 'Новогодняя викторина':'Yangi yil viktorinasi',
-'Yaqinlashib kelayotgan':'Yaqinlashib kelayotgan ',
 'С наступающим':'Yaqinlashib kelayotgan ',
 '2027 годом!':'2027-yil bilan!',
 'С наступающим 2027 годом!':'Yaqinlashib kelayotgan 2027-yil bilan!'
@@ -193,7 +192,13 @@ let lang = localStorage.getItem('windypc_language') || 'ru';
 const trimKeep = s => ({lead:(s.match(/^\s*/)||[''])[0],trail:(s.match(/\s*$/)||[''])[0],core:s.trim()});
 function translateNode(node){
  if(node.nodeType!==Node.TEXT_NODE || !node.nodeValue.trim()) return;
- const p=trimKeep(node.nodeValue), dict=lang==='uz'?normalized:reverse, next=dict[p.core];
+ const p=trimKeep(node.nodeValue);
+ // Заголовок разбит HTML на два текстовых узла — переводим обе части отдельно и сохраняем пробел.
+ if(p.core==='С наступающим' && lang==='uz'){node.nodeValue=p.lead+'Yaqinlashib kelayotgan'+(p.trail||' ');return;}
+ if(p.core==='Yaqinlashib kelayotgan' && lang==='ru'){node.nodeValue=p.lead+'С наступающим'+(p.trail||' ');return;}
+ if(p.core==='2027 годом!' && lang==='uz'){node.nodeValue=p.lead+'2027-yil bilan!'+p.trail;return;}
+ if(p.core==='2027-yil bilan!' && lang==='ru'){node.nodeValue=p.lead+'2027 годом!'+p.trail;return;}
+ const dict=lang==='uz'?normalized:reverse, next=dict[p.core];
  if(next && next!==p.core) node.nodeValue=p.lead+next+p.trail;
 }
 function translateAttributes(root=document){
