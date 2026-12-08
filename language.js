@@ -223,13 +223,15 @@ function setLanguage(next){
 }
 const style=document.createElement('style');
 style.textContent=`
-#languageSwitch{position:fixed;top:12px;right:12px;left:auto;z-index:10000;display:flex;justify-content:center;align-items:center;gap:2px;width:max-content;padding:4px;border:1px solid #9edfff55;border-radius:999px;background:rgba(5,20,36,.82);box-shadow:0 4px 16px #0004;backdrop-filter:blur(12px);font:700 11px/1 system-ui,sans-serif}
-#languageSwitch button{border:0;border-radius:999px;padding:7px 10px;background:transparent;color:#d8eaff;cursor:pointer;transition:background .25s,color .25s,transform .25s}
-#languageSwitch button.active{background:linear-gradient(135deg,#ffe69a,#ffbd4a);color:#173047}
-#languageSwitch button:active{transform:scale(.94)}
+#languageSwitch{position:fixed;top:13px;right:13px;left:auto;z-index:10000;display:flex;justify-content:center;align-items:center;gap:3px;width:max-content;padding:5px;border:1px solid rgba(255,255,255,.38);border-radius:999px;background:linear-gradient(145deg,rgba(255,255,255,.27),rgba(255,255,255,.08) 48%,rgba(170,215,255,.13));box-shadow:inset 0 1px 1px rgba(255,255,255,.5),inset 0 -1px 1px rgba(255,255,255,.12),0 8px 26px rgba(0,0,0,.24),0 0 0 1px rgba(160,215,255,.10);backdrop-filter:blur(24px) saturate(190%);-webkit-backdrop-filter:blur(24px) saturate(190%);font:700 11px/1 system-ui,sans-serif;isolation:isolate}
+#languageSwitch:before{content:"";position:absolute;inset:1px;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.22),transparent 42%,rgba(255,255,255,.05));pointer-events:none;z-index:-1}
+#languageSwitch button{min-width:34px;border:1px solid transparent;border-radius:999px;padding:8px 11px;background:transparent;color:#f2f8ff;text-shadow:0 1px 3px rgba(0,0,0,.35);cursor:pointer;transition:background .28s ease,color .28s ease,transform .28s ease,box-shadow .28s ease}
+#languageSwitch button.active{background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(220,239,255,.58));border-color:rgba(255,255,255,.62);color:#173047;text-shadow:none;box-shadow:inset 0 1px 1px rgba(255,255,255,.95),0 2px 8px rgba(0,0,0,.16)}
+#languageSwitch button:active{transform:scale(.93)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#languageSwitch{background:rgba(20,43,66,.94)}}
 body>*:not(#languageSwitch){transition:opacity .16s ease,filter .16s ease}
 body.lang-changing>*:not(#languageSwitch){opacity:.2;filter:blur(1px)}
-@media(max-width:480px){#languageSwitch{top:9px;right:9px;padding:3px}#languageSwitch button{padding:6px 8px}}
+@media(max-width:480px){#languageSwitch{top:9px;right:9px;padding:4px}#languageSwitch button{min-width:31px;padding:7px 9px}}
 `;
 document.head.appendChild(style);
 const switcher=document.createElement('div');switcher.id='languageSwitch';switcher.innerHTML='<button type="button" id="langRU">RU</button><button type="button" id="langUZ">UZ</button>';
