@@ -164,8 +164,46 @@ body{padding:8px 12px 12px!important;min-height:100svh}
 .question-page{z-index:2!important}
 @media(max-height:720px){.question-page{padding-bottom:48px!important}.corner-decor{bottom:4px;font-size:1.25rem}}
 
+
+/* Archa-inspired tree that stays visible on every survey page */
+.archa-tree{width:100%;margin:0 auto 8px;position:relative;z-index:2}
+.archa-sky{position:relative;max-width:520px;height:clamp(170px,28vh,235px);margin:0 auto;overflow:hidden;border:1px solid #6ca5d344;border-radius:22px;background:radial-gradient(ellipse at 50% 20%,#244b7b 0,#132f55 55%,#0a203c 100%);box-shadow:inset 0 0 35px #5a9dd022,0 10px 30px #0003}
+.archa-svg{position:absolute;width:min(100%,360px);height:100%;left:50%;top:0;transform:translateX(-50%);overflow:visible}
+.archa-moon{position:absolute;right:9%;top:16px;width:30px;height:30px;border-radius:50%;background:#ffe9a9;box-shadow:0 0 18px #ffe9a955}
+.archa-moon:after{content:"";position:absolute;left:9px;top:-4px;width:30px;height:30px;border-radius:50%;background:#18365e}
+.archa-star{position:absolute;left:12%;top:17%;color:#e8f5ff;font-size:13px}
+.archa-spark{position:absolute;color:#fff;opacity:.85}
+.archa-spark.s1{left:24%;top:18%}.archa-spark.s2{right:25%;top:35%;font-size:25px}.archa-spark.s3{right:13%;top:65%}
+.tree-light{fill:#f6d45d;stroke:#fff2ae;stroke-width:2;opacity:.1;transition:opacity .45s,filter .45s}
+.tree-light.lit{opacity:1;filter:drop-shadow(0 0 7px #ffe16b)}
+.archa-tree-caption{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;align-items:center;gap:7px;color:#eaf5ff;font-size:.78rem;font-weight:750;text-shadow:0 2px 5px #001}
+.archa-tree-caption span:last-child{color:#ffdf80}
+@media(min-width:700px){.archa-tree{max-width:520px}.archa-sky{height:235px}}
+@media(max-width:480px){.archa-tree{margin-bottom:7px}.archa-sky{height:clamp(155px,23vh,190px);border-radius:17px}.archa-svg{width:min(100%,310px)}.archa-tree-caption{font-size:.68rem;bottom:5px}}
+
 </style><script>(()=>{const nav=performance.getEntriesByType('navigation')[0];if(nav&&nav.type==='reload'){for(let i=1;i<=15;i++)sessionStorage.removeItem('windypc_answer_'+i);}})();</script>
 </head><body><canvas id="snow" aria-hidden="true"></canvas><div class="corner-decor" aria-hidden="true"><span>❄️</span><span>🎁</span><span>⭐</span><span>🎄</span><span>❄️</span></div><main class="question-page">
+
+<section class="archa-tree" aria-label="Новогодняя ёлка Windy PC">
+ <div class="archa-sky">
+  <span class="archa-moon"></span><span class="archa-star">★</span>
+  <span class="archa-spark s1">✦</span><span class="archa-spark s2">·</span><span class="archa-spark s3">✦</span>
+  <svg class="archa-svg" viewBox="0 0 420 310" role="img" aria-label="Ёлка с гирляндами">
+   <defs><linearGradient id="treeGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#39bd78"/><stop offset="1" stop-color="#087847"/></linearGradient><filter id="treeGlow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+   <polygon points="210,20 112,165 308,165" fill="url(#treeGreen)" stroke="#168e58" stroke-width="4"/>
+   <polygon points="210,75 75,235 345,235" fill="url(#treeGreen)" stroke="#168e58" stroke-width="4"/>
+   <polygon points="210,135 35,285 385,285" fill="url(#treeGreen)" stroke="#168e58" stroke-width="4"/>
+   <path d="M210 20 L210 285" stroke="#b2f3bd" stroke-opacity=".18" stroke-width="5"/>
+   <path d="M132 153 Q210 185 288 153 M96 222 Q210 260 324 222 M58 272 Q210 310 362 272" fill="none" stroke="#075d39" stroke-width="8" stroke-linecap="round"/>
+   <path d="M132 153 Q210 184 288 153 M96 222 Q210 259 324 222 M58 272 Q210 309 362 272" fill="none" stroke="#80d99a" stroke-opacity=".5" stroke-width="2"/>
+   <path d="M210 5 L217 20 L234 22 L221 34 L224 51 L210 42 L196 51 L199 34 L186 22 L203 20Z" fill="#ffd45f" stroke="#b88924" stroke-width="3"/>
+   <rect x="190" y="282" width="40" height="25" rx="4" fill="#a76b3b"/>
+   <path d="M176 307 H244" stroke="#e0b35e" stroke-width="7" stroke-linecap="round"/>
+   <g class="tree-lights" filter="url(#treeGlow)"><circle class="tree-light" data-light="1" cx="175" cy="105" r="7"/><circle class="tree-light" data-light="2" cx="210" cy="115" r="7"/><circle class="tree-light" data-light="3" cx="245" cy="105" r="7"/><circle class="tree-light" data-light="4" cx="145" cy="145" r="7"/><circle class="tree-light" data-light="5" cx="185" cy="155" r="7"/><circle class="tree-light" data-light="6" cx="225" cy="155" r="7"/><circle class="tree-light" data-light="7" cx="265" cy="145" r="7"/><circle class="tree-light" data-light="8" cx="115" cy="190" r="7"/><circle class="tree-light" data-light="9" cx="160" cy="205" r="7"/><circle class="tree-light" data-light="10" cx="210" cy="212" r="7"/><circle class="tree-light" data-light="11" cx="260" cy="205" r="7"/><circle class="tree-light" data-light="12" cx="305" cy="190" r="7"/><circle class="tree-light" data-light="13" cx="145" cy="245" r="7"/><circle class="tree-light" data-light="14" cx="210" cy="258" r="7"/><circle class="tree-light" data-light="15" cx="275" cy="245" r="7"/></g>
+  </svg>
+  <div class="archa-tree-caption"><span>🎄</span> Windy PC · Наша новогодняя ёлка <span id="treeProgress">0/15</span></div>
+ </div>
+</section>
 <a class="back-link" href="index.html">← Вернуться к играм</a>
 <p class="question-intro">🎄 Windy PC · Новогодний опрос<br>Выбери один вариант ответа</p>
 <h1>Новогодние вопросы ✨</h1>
@@ -186,6 +224,22 @@ if(saved){document.getElementById('answerStatus').textContent='Ответ выб
       if(!document.querySelector('input[type="radio"]:checked')){alert('Выбери один вариант ответа.');return;}
       location.href='question-6.html';
     });
+
+
+// Update the tree from the answers saved during this survey session.
+(()=> {
+ const lights=[...document.querySelectorAll('.tree-light')];
+ function refreshTree(){
+  let count=0;
+  for(let k=1;k<=15;k++) if(sessionStorage.getItem('windypc_answer_'+k)) count++;
+  lights.forEach((light,index)=>light.classList.toggle('lit',index<count));
+  const label=document.getElementById('treeProgress');
+  if(label) label.textContent=count+'/15';
+ }
+ document.querySelectorAll('input[type="radio"], #userName').forEach(el=>el.addEventListener('change',refreshTree));
+ document.querySelector('#userName')?.addEventListener('input',refreshTree);
+ refreshTree();
+})();
 
 // Падающий снег на фоне
 (()=>{const canvas=document.getElementById('snow');if(!canvas)return;const ctx=canvas.getContext('2d');let w=0,h=0,flakes=[];function resize(){w=innerWidth;h=innerHeight;const dpr=Math.min(devicePixelRatio||1,2);canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);flakes=Array.from({length:Math.min(95,Math.floor(w/5))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.4+0.7,s:Math.random()*1.1+0.45,dx:Math.random()*0.7-0.35,a:Math.random()*0.45+0.35}));}function draw(){ctx.clearRect(0,0,w,h);for(const f of flakes){ctx.beginPath();ctx.fillStyle='rgba(235,246,255,'+f.a+')';ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.s;f.x+=f.dx;if(f.y>h+5){f.y=-5;f.x=Math.random()*w;}if(f.x>w+5)f.x=-5;if(f.x<-5)f.x=w+5;}requestAnimationFrame(draw);}addEventListener('resize',resize);resize();draw();})();
